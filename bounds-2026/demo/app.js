@@ -66,7 +66,7 @@
   const STEPNOTE = { X: '', T: 'Shisheng Li\'s block targets crossings only, so it is not a step here.' };
   const KNOWN = { X: { orig: [13, 1], paper: [12, 1], P40: [23, 2], H16a: [9, 1], LF4: [343, 48], FOLD: [19, 3] },
     T: { orig: [19, 2], heel21: [37, 4], T18: [17, 2], TT16: [8, 1], TI: [8, 1] } };
-  const LOWER = { X: [{ name: '4n lower bound (paper)', f: (n) => 4 * n }, { name: '5n lower bound (new, Oct 3)', f: (n) => 5 * n }],
+  const LOWER = { X: [{ name: '4n lower bound (paper)', f: (n) => 4 * n }, { name: '5n lower bound (new)', f: (n) => 5 * n }],
     T: [{ name: '6n lower bound on turns (paper)', f: (n) => 6 * n }, { name: '8n − 28 lower bound (new)', f: (n) => 8 * n - 28 }] };
   // Smallest n shown when a step is selected (P40: at n = 48 no 4x40 block fits, so 50), and the n rules per step.
   const NSTART = { P40: 50, TI: 50 };
@@ -415,7 +415,7 @@
     const m = state.metric;
     $('charttitle').textContent = (m === 'X' ? 'Crossings' : 'Turns') + ' as n grows: tour counts and lower bounds';
     $('chartnote').textContent = m === 'X'
-      ? 'Dashed lines: lower bounds on crossings, 4n (paper) and 5n (new, Oct 3). The exact bounds are X ≥ 4n − 2 and X ≥ 5n − 612 (audited, Claim 42); the lines leave out the constants.'
+      ? 'Dashed lines: lower bounds on crossings, 4n (paper) and 5n (new). The exact bounds are X ≥ 4n − 2 and X ≥ 5n − 23 (Lean verified); the lines leave out the constants.'
       : 'Dashed lines: lower bounds on turns, 6n (paper; its exact form is (6 − ε)n) and 8n − 28 (new).';
     chart($('chart'), FIELD[m]);
   }
