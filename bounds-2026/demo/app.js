@@ -420,7 +420,8 @@
     chart($('chart'), FIELD[m]);
   }
   function chart(svg, f) {
-    const m = state.metric, W = svg.clientWidth || 600, H = 260, pad = { l: 46, r: 270, t: 10, b: 26 };
+    const m = state.metric, W = svg.clientWidth || 600, H = 260, narrow = W < 600, pad = { l: narrow ? 36 : 46, r: narrow ? 180 : 270, t: 10, b: 26 };
+    const lfs = narrow ? 9 : 11.5;   // label font size; on a phone the labels get 180 px
     const S = state.summary, xs = [48, NMAX], ks = stepsOf();
     let ymax = 0;
     for (const k of ks) for (const s in S[k]) ymax = Math.max(ymax, S[k][s][f]);
@@ -431,7 +432,7 @@
     let g = '';
     for (let v = 0; v <= ymax; v += step) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ecebe7"/>` +
       `<text x="${pad.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8a8983">${v}</text>`;
-    for (let n = 50; n <= NMAX; n += 50) g += `<text x="${X(n)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8a8983">n = ${n}</text>`;
+    for (let n = 50; n <= NMAX; n += 50) g += `<text x="${X(n)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8a8983">${narrow ? '' : 'n = '}${n}</text>`;
     const labs = [];
     for (const lb of LOWER[m]) {
       g += `<line x1="${X(xs[0])}" y1="${Y(lb.f(xs[0]))}" x2="${X(xs[1])}" y2="${Y(lb.f(xs[1]))}" stroke="#8a8983" stroke-width="1.5" stroke-dasharray="5 4"/>`;
@@ -443,8 +444,8 @@
     }
     ks.forEach((k, j) => labs.push({ y: Y(S[k][Math.max(...Object.keys(S[k]).map(Number))][f]) + 4, text: `${j + 1}. ${C[k].name.replace('&times;', '×').replace(/ \(.*\)$/, '')}`, on: k === state.key }));
     labs.sort((a, b) => a.y - b.y);
-    for (let i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + 13);
-    for (const l of labs) g += `<text x="${X(NMAX) + 6}" y="${l.y}" font-size="11.5" fill="${l.on ? '#1d1d1b' : '#8a8983'}" font-weight="${l.on ? 600 : 400}"${l.dim ? ' font-style="italic"' : ''}>${l.text}</text>`;
+    for (let i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + lfs + 1.5);
+    for (const l of labs) g += `<text x="${X(NMAX) + 6}" y="${l.y}" font-size="${lfs}" fill="${l.on ? '#1d1d1b' : '#8a8983'}" font-weight="${l.on ? 600 : 400}"${l.dim ? ' font-style="italic"' : ''}>${l.text}</text>`;
     const cur = state.mode === 'steps' && S[state.key][state.n];
     if (cur) g += `<circle cx="${X(state.n)}" cy="${Y(cur[f])}" r="5" fill="${ACCENT}" stroke="#fff" stroke-width="2"/>`;
     g += `<line class="xh" x1="0" x2="0" y1="${pad.t}" y2="${H - pad.b}" stroke="#52514e" stroke-dasharray="3 3" visibility="hidden"/>`;
