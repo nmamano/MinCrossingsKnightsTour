@@ -58,7 +58,7 @@
       nmin: 48, period: 16, audit: 'Audited: KT Verifier Claims 55b and 56 (every even n &ge; 48 with n &equiv; 2 or 6 mod 8).',
       caption: { T: 'New side pieces found by a search over periodic bands (top and bottom repeat every 8 columns, the sides every 4 rows), ' +
         'joined by searched 8&times;8 corners: <b>8n &minus; 17</b> for n &equiv; 2 (mod 8) and <b>8n &minus; 16</b> for n &equiv; 6 (mod 8). ' +
-        'For n &equiv; 0 or 4 (mod 8) no such tour is known; there TT16 (8n &minus; 14) is still the best.' } }, LANE),
+        'For n &equiv; 0 or 4 (mod 8) no such tour is known; there TT16 (8n &minus; 14) is still the best construction for all sizes, though single tours with fewer turns exist at some sizes (8n &minus; 18 at n = 48).' } }, LANE),
   };
   // TI exists only for n = 2 mod 4; for other n the demo shows TT16 and says so.
   const dataKey = (k, n) => (k === 'TI' && n % 4 === 0 ? 'TT16' : k);
