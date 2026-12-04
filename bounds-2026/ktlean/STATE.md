@@ -13,6 +13,9 @@
 - Commit only in this repo (ktlean). Nil allowed commits here. Hand off at about 50% context.
 
 ## Proved (all in Ktlean.lean imports; 0 warnings at the last commit)
+- Crossings 5n - 23 (2026-12-04, audited): `KT.TwoFactor.five_mul_sub_23_le_numCrossings`,
+  `KT.ClosedTour.five_mul_sub_23_le_numCrossings` (+ `..._add_23`), files X5Beta/X5Corner/X5Cert/X5Strip/X5Main/X5Final;
+  notes in ../gap/x5n23/ (PROOF.md, lean/REPORT.md).
 - Turns, constant 28 (2026-10-04): `KT.ClosedTour.eight_mul_sub_28_le_numTurns`,
   `KT.TwoFactor.eight_mul_le_numTurns_add_28`. CornerTurns.lean (`Lside`, `sum_Lside`,
   `CornerBound c`, `CornerCert` + `Valid` + `cornerBound`, `cert28`, `cornerBound_seven`) and
