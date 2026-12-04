@@ -11,6 +11,7 @@ several cycles. Upper bounds give one Hamiltonian cycle.
 | X <= 19n/3+142 | Proved, even n>=96 | All-size insertion proof; complete path matchings and local counts |
 | X <= 9n+7 | Proved, even n>=48 | All-size insertion proof; finite base tours and band counts |
 | X <= 343n/48+671/24 | Proved, even n>=96 | All-size insertion proof; all 24 residue classes |
+| X >= 5n-23 | Proved, every tour and 2-factor, every n | Lean (kernel-checked); width-2 strip certificate (512 states); independent audit |
 | X >= 5n-597 | Proved, closed tours and 2-factors, even n>=32 | Tile count; 3,136-state cut-state certificate |
 | X >= 5n-612 | Proved, closed tours, even n>=32 (older proof) | Quarter payments; strip stability certificate |
 | X >= 14n/3-407 | Proved, closed tours, even n>=32 | Tile and path count; exact strip potentials |
@@ -68,6 +69,19 @@ Lean: no formal construction theorem is claimed.
 ```sh
 python3 w-turnstheory/check_lf_proof.py
 ```
+
+## Crossing lower bound: 5n-23 (Lean)
+
+Every spanning simple knight 2-factor, and so every closed tour, has
+X>=5n-23, for every n. An unspecified agent found the idea; we rebuilt
+the definitions and the proof and checked them in Lean.
+
+Proof: [gap/x5n23/PROOF.md](gap/x5n23/PROOF.md).
+Lean: KT.ClosedTour.five_mul_sub_23_le_numCrossings and
+KT.TwoFactor.five_mul_sub_23_le_numCrossings in
+[X5Final.lean](ktlean/Ktlean/X5Final.lean); axioms propext,
+Classical.choice, Quot.sound only.
+Audit: [gap/x5n23/audit/REPORT.md](gap/x5n23/audit/REPORT.md) (PASS).
 
 ## Crossing lower bound: 5n-597
 

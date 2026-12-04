@@ -23,3 +23,9 @@ import Ktlean.Main
 import Ktlean.TourMain
 import Ktlean.CornerTurns
 import Ktlean.Turns28
+import Ktlean.X5Beta
+import Ktlean.X5Corner
+import Ktlean.X5Cert
+import Ktlean.X5Strip
+import Ktlean.X5Main
+import Ktlean.X5Final
