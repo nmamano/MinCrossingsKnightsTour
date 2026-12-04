@@ -55,7 +55,7 @@ body { margin: 0; background: #fcfcfb; }
 #ktdemo .tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 9px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: none; z-index: 10; }
 #ktdemo footer { margin-top: 16px; font-size: 12px; color: var(--ink3); }
-@media (max-width: 860px) { #ktdemo .layout { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { #ktdemo .layout { grid-template-columns: 1fr; } #ktdemo main { order: -1; } }
 #ktdemo .tabs { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 #ktdemo .tabs button { flex: 1; border: 0; background: #fff; padding: 6px 0; font: inherit; cursor: pointer; color: var(--ink2); }
 #ktdemo .tabs button + button { border-left: 1px solid var(--border); }
